@@ -43,6 +43,12 @@ ARMS = [
         "a focus loss reported as a gain"),
     Arm("T10", A, "      binding.act(a.ctx, use, args)", "      discard (use, args)",
         "an act step that changes nothing"),
+    Arm("T11", A, "    let progress = not met and condition == \"settled\" and a.lastProgress\n",
+        "    let progress = false\n",
+        "an application still answering reported as not progressing: the settle fails at the timeout"),
+    Arm("T12", A, "      quietSince = now()\n      progress = true\n    elif pending() > 0:",
+        "      quietSince = now()\n    elif pending() > 0:",
+        "output during the settle not counted as progress"),
 ]
 
 if __name__ == "__main__":

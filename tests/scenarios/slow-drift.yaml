@@ -1,0 +1,8 @@
+scenario: 1
+name: termassert/slow-drift
+pack: slow
+stage:
+  - use: launch-drifting
+steps:
+  - key: x
+  - expect: { at: screen, text: done }

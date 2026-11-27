@@ -1,6 +1,6 @@
 # Siblings cloned by setup-dev-env, each at an explicit commit: the adapter is
 # built and qualified against exactly these.
-DemoVideoScript=b2dd47d345794d53966102b7ee151e46f7d52daf  # DemoVideoScript@agents: a client action that loads a page can skip settled
+DemoVideoScript=e820c78f2a81c6d044ba2cfeafdef85aae1918fd  # DemoVideoScript@agents: a settle that waits while the application is still changing and says what it last saw at its cap
 TermAssert=a28162e548ca48e31db9d0b85b28b1cbdc56bb66  # TermAssert: the revision codetracer's scenario lane builds the terminal flavour with
 nim-libvterm=3abed5c2ae593125fc19425b0e38ad0d22936047  # nim-libvterm: the revision codetracer's scenario lane builds the terminal flavour with
 nim-pty=6ffb8d788e8a740ca78ec29c7a3a489a13818bcb  # nim-pty: the revision codetracer's scenario lane builds the terminal flavour with

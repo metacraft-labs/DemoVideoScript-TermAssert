@@ -75,6 +75,8 @@ type
     held: set[KeyModifier]
     defect: TermDefect
     rec: Recording
+    lastProgress: bool               ## the last unmet settle saw the application still answering
+    lastReason: string               ## and what it saw
 
 proc refuse(msg: string): ref BackendError = backendError(beRefused, msg)
 
@@ -155,7 +157,8 @@ proc quietLongEnough*(quietSince, sampled: MonoTime): bool =
   (sampled - quietSince).inMilliseconds >= QuietSpanMs
 
 proc settleOver*(drain: proc (idleMs: int): int; pending: proc (): int;
-                 now: proc (): MonoTime; timeoutMs: int): bool =
+                 now: proc (): MonoTime; timeoutMs: int; progress: var bool;
+                 reason: var string): bool =
   ## The settle rule over any output source and clock: `drain` reads until
   ## `idleMs` of silence and returns the bytes it read, `pending` says how
   ## much input the application has not read yet. The screen has settled
@@ -165,23 +168,49 @@ proc settleOver*(drain: proc (idleMs: int): int; pending: proc (): int;
   ## varies with the machine's load). Input still unread means the
   ## application has not answered it yet, however long the screen was quiet:
   ## on a loaded machine it may not have been scheduled since the input.
+  ##
+  ## When it has not settled by the deadline, `progress` says whether the
+  ## application was still answering: output arrived during the wait, or input
+  ## was still waiting to be read. A longer wait may then settle it. `reason`
+  ## says which, for the runner's message at its settle cap.
+  progress = false
+  reason = ""
   let deadline = now() + initDuration(milliseconds = timeoutMs)
   var quietSince = now()
+  var unread = false
   while now() < deadline:
+    unread = false
     if drain(QuietIntervalMs) > 0:
       quietSince = now()
+      progress = true
     elif pending() > 0:
       quietSince = now()
+      progress = true
+      unread = true
     elif quietLongEnough(quietSince, now()):
       return true
+  if progress:
+    reason = (if unread: "input was still waiting to be read"
+              else: "it was still writing to the terminal: its last output came " &
+                    $(now() - quietSince).inMilliseconds & " ms before the wait ended")
   false
+
+proc settleOver*(drain: proc (idleMs: int): int; pending: proc (): int;
+                 now: proc (): MonoTime; timeoutMs: int; progress: var bool): bool =
+  var reason: string
+  settleOver(drain, pending, now, timeoutMs, progress, reason)
+
+proc settleOver*(drain: proc (idleMs: int): int; pending: proc (): int;
+                 now: proc (): MonoTime; timeoutMs: int): bool =
+  var progress: bool
+  settleOver(drain, pending, now, timeoutMs, progress)
 
 proc settleScreen(a: Adapter; timeoutMs = 3000): bool =
   ## The screen stopped changing (`settleOver` on the session's output).
   let ctx = a.ctx
   settleOver(proc (idleMs: int): int = ctx.sess.drainOutput(idleMs),
              proc (): int = max(0, ctx.sess.pendingInput()),
-             proc (): MonoTime = getMonoTime(), timeoutMs)
+             proc (): MonoTime = getMonoTime(), timeoutMs, a.lastProgress, a.lastReason)
 
 proc refresh(a: Adapter) =
   a.requireRunning()
@@ -446,7 +475,7 @@ proc newTermAssertBackend*(binding: TermBinding; defect = tdNone): Backend =
       a.ctx.sess.sendMouseClick(int(n.y), int(n.x) + 1, mbLeft, {kmCtrl})
       discard a.settleScreen(500)
   result.send = proc (action: JsonNode) = a.sendAction(action)
-  result.await = proc (condition, instance: string; timeoutMs: int): bool =
+  let awaitCondition = proc (condition, instance: string; timeoutMs: int): bool =
     a.requireRunning()
     if a.defect == tdEarlySync: return true
     let deadline = getMonoTime() + initDuration(milliseconds = timeoutMs)
@@ -464,6 +493,15 @@ proc newTermAssertBackend*(binding: TermBinding; defect = tdNone): Backend =
         a.sample()
         return true
       if getMonoTime() > deadline: return false
+  result.await = awaitCondition
+  # the runner asks again while the application is still answering (a long
+  # repaint on a loaded machine), up to its settle cap
+  result.awaitProgress = proc (condition, instance: string; timeoutMs: int): AwaitOutcome =
+    a.lastProgress = false
+    a.lastReason = ""
+    let met = awaitCondition(condition, instance, timeoutMs)
+    let progress = not met and condition == "settled" and a.lastProgress
+    AwaitOutcome(met: met, progress: progress, reason: (if progress: a.lastReason else: ""))
   result.record = proc (op: RecordOp; args: JsonNode): JsonNode =
     result = %*{"files": []}
     case op

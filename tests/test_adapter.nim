@@ -176,6 +176,28 @@ suite "the TermAssert adapter":
       checkpoint o
       check code == 0
 
+  test "a repaint that outlasts the old 5 s settle bound is waited on, up to the cap":
+    # `launch-drifting` repaints for 7 s after the key: the adapter reports the
+    # application still answering, so the runner waits for it; a 5 s settle cap
+    # still fails it, as the fixed bound did
+    let slow = bin / "slow-redraw"
+    proc runDrift(extra: seq[string]): (string, int) =
+      let p = startProcess(slow, args = @["run", here / "scenarios/slow-drift.yaml", "--pack",
+                                          here / "support/slow.pack.yaml", "--backend", "termassert",
+                                          "--record", "off"] & extra, options = {poStdErrToStdOut})
+      let o = p.outputStream.readAll()
+      let code = p.waitForExit()
+      p.close()
+      (o, code)
+    let (o, code) = runDrift(@[])
+    checkpoint o
+    check code == 0
+    let (o2, code2) = runDrift(@["--settle-cap", "5000"])
+    checkpoint o2
+    check code2 == 1
+    check "did not settle within 5000 ms after the input (the settle cap): it was still writing " &
+          "to the terminal" in o2
+
   test "a cast event never ends inside a UTF-8 character":
     let s = "ab▕≡▏"                       # 2 ASCII bytes, then three 3-byte characters
     check completeUtf8End(s, 0) == s.len  # whole
