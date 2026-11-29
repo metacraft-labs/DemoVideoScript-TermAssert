@@ -28,10 +28,14 @@ build:
     nim c {{nim_flags}} -d:release {{paths}} --nimcache:{{build_dir}}/nimcache/slow-redraw -o:{{bin}}/slow-redraw tests/support/slow_redraw.nim
     nim c {{nim_flags}} -d:release {{paths}} --nimcache:{{build_dir}}/nimcache/input-echo -o:{{bin}}/input-echo tests/support/input_echo.nim
 
-test: build test-conformance test-adapter
+test: build test-mutation-engine test-conformance test-adapter
 
 # §12: every admitted scenario passes in fast and realistic modes, every
 # other is unsupported, and every planted defect turns a scenario red.
+# The mutation engine's fail-safes: a red clean run, a hanging arm and its limit.
+test-mutation-engine:
+    python3 tests/mutation/test_mutation_engine.py
+
 test-conformance:
     DVS_NOTES_TUI={{bin}}/notes-tui {{bin}}/dvs-termassert-notes conformance --pack {{pack}} \
       --backend termassert \
