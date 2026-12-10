@@ -417,13 +417,18 @@ proc sendAction(a: Adapter; act: JsonNode) =
     elif act.hasKey("wheel"):
       let v = act["wheel"]
       let (row, col) = a.cellOf(targets["target"].getStr, v{"anchor"}.getStr)
-      let dir = case v{"direction"}.getStr
-        of "up": sdUp
-        of "down": sdDown
-        of "left": sdLeft
-        of "right": sdRight
+      # A wheel names no modifiers of its own: Ctrl+wheel is `press: Ctrl`,
+      # `wheel`, `release: Ctrl`, so the held modifiers go into the report's
+      # button code as for every other pointer input. TermAssert's
+      # `sendMouseScroll` takes none; its click with the wheel button is the
+      # same report with them.
+      let btn = case v{"direction"}.getStr
+        of "up": mbWheelUp
+        of "down": mbWheelDown
+        of "left": mbWheelLeft
+        of "right": mbWheelRight
         else: raise refuse("no wheel direction '" & v{"direction"}.getStr & "'")
-      for _ in 1 .. v{"amount"}.getInt(1): a.ctx.sess.sendMouseScroll(row, col, dir)
+      for _ in 1 .. v{"amount"}.getInt(1): a.ctx.sess.sendMouseClick(row, col, btn, a.held)
     else:
       raise backendError(beProtocol, "send: no input action in " & $act)
   except MouseTrackingError as e:
