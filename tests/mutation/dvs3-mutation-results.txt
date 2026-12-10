@@ -7,8 +7,8 @@ KILLED   T1      145.5s  an SGR report one cell off
            | PROBLEM notes/sort-and-layout (realistic): failed: step 10 (expect) failed: 'note-list' does not satisfy sorted-by(title) (every adjacent pair (a, b) of note: a
            | error: recipe `test-conformance` failed on line 44 with exit code 1
 KILLED   T2      172.6s  the Shift modifier dropped
-           | PROBLEM notes/hover-and-modifiers (fast): failed: step 5 (press) failed: backend (refused): a terminal sends a key's press and release together; it cannot hold 
-           | PROBLEM notes/hover-and-modifiers (realistic): failed: step 5 (press) failed: backend (refused): a terminal sends a key's press and release together; it cannot 
+           | PROBLEM notes/hover-and-modifiers (fast): failed: step 5 (press) failed: backend (refused): a terminal sends a key's press and release together; it cannot hold
+           | PROBLEM notes/hover-and-modifiers (realistic): failed: step 5 (press) failed: backend (refused): a terminal sends a key's press and release together; it cannot
            | error: recipe `test-conformance` failed on line 44 with exit code 1
 KILLED   T3      242.5s  the drag capability declared without motion tracking
            |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
