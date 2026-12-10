@@ -1,61 +1,66 @@
-# dvs3 mutation results — 2026-11-28 19:11:57 +0200
+# dvs3 mutation results — 2026-12-10 08:15:50 +0000
 # kill command: just test
+# clean run 260.9s; each arm's limit 783s; a TIMEOUT counts as killed (the clean run finished within half the limit)
 
-KILLED   T1      278.1s  an SGR report one cell off
-           | ../DemoVideoScript/src/demo_video_script/cli.nim(25, 52) Warning: imported and not used: 'times' [UnusedImport]
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui $BUILD_DIR/bin/dvs-termassert-notes conformance --pack ../DemoVideoScript/src/../conformance/pack/notes-app.pack.yaml --b
-           | error: Recipe `test-conformance` failed on line 40 with exit code 1
-KILLED   T2      222.1s  the Shift modifier dropped
-           | ../DemoVideoScript/src/demo_video_script/cli.nim(25, 52) Warning: imported and not used: 'times' [UnusedImport]
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui $BUILD_DIR/bin/dvs-termassert-notes conformance --pack ../DemoVideoScript/src/../conformance/pack/notes-app.pack.yaml --b
-           | error: Recipe `test-conformance` failed on line 40 with exit code 1
-KILLED   T3      314.9s  the drag capability declared without motion tracking
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+KILLED   T1      145.5s  an SGR report one cell off
+           | PROBLEM notes/sort-and-layout (fast): failed: step 10 (expect) failed: 'note-list' does not satisfy sorted-by(title) (every adjacent pair (a, b) of note: a[key]
+           | PROBLEM notes/sort-and-layout (realistic): failed: step 10 (expect) failed: 'note-list' does not satisfy sorted-by(title) (every adjacent pair (a, b) of note: a
+           | error: recipe `test-conformance` failed on line 44 with exit code 1
+KILLED   T2      172.6s  the Shift modifier dropped
+           | PROBLEM notes/hover-and-modifiers (fast): failed: step 5 (press) failed: backend (refused): a terminal sends a key's press and release together; it cannot hold 
+           | PROBLEM notes/hover-and-modifiers (realistic): failed: step 5 (press) failed: backend (refused): a terminal sends a key's press and release together; it cannot 
+           | error: recipe `test-conformance` failed on line 44 with exit code 1
+KILLED   T3      242.5s  the drag capability declared without motion tracking
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T4      202.8s  a stale screen read: the screen is not re-read after an input
-           | ../DemoVideoScript/src/demo_video_script/cli.nim(25, 52) Warning: imported and not used: 'times' [UnusedImport]
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui $BUILD_DIR/bin/dvs-termassert-notes conformance --pack ../DemoVideoScript/src/../conformance/pack/notes-app.pack.yaml --b
-           | error: Recipe `test-conformance` failed on line 40 with exit code 1
-KILLED   T5      160.3s  settled after one quiet read: before the screen stopped changing
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T4      161.3s  a stale screen read: the screen is not re-read after an input
+           | PROBLEM notes/sort-and-layout (fast): failed: step 10 (expect) failed: 'note-list' does not satisfy sorted-by(title) (every adjacent pair (a, b) of note: a[key]
+           | PROBLEM notes/sort-and-layout (realistic): failed: step 10 (expect) failed: 'note-list' does not satisfy sorted-by(title) (every adjacent pair (a, b) of note: a
+           | error: recipe `test-conformance` failed on line 44 with exit code 1
+KILLED   T5      121.4s  settled after one quiet read: before the screen stopped changing
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T5b     253.4s  output does not restart the quiet span
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T5b     212.6s  output does not restart the quiet span
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T5c     283.4s  settled with input the application has not read yet
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T5c     237.7s  settled with input the application has not read yet
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T6      308.2s  Shift dropped from a named key
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T6      241.0s  Shift dropped from a named key
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T7      352.6s  a key sent without the modifier no terminal can encode
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T7      241.4s  a key sent without the modifier no terminal can encode
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T8      321.0s  the wheel turned left sent as right
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T8      248.0s  the wheel turned left sent as right
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T9      284.0s  a focus loss reported as a gain
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T8b     238.0s  the wheel sent without the held modifiers
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T10     299.0s  an act step that changes nothing
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T9      242.6s  a focus loss reported as a gain
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T11     277.1s  an application still answering reported as not progressing: the settle fails at the timeout
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T10     237.4s  an act step that changes nothing
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
-KILLED   T12     263.8s  output during the settle not counted as progress
-           | DVS_NOTES_TUI=$BUILD_DIR/bin/notes-tui DVS_BIN_DIR=$BUILD_DIR/bin DVS_ROOT=../DemoVideoScript/src/.. nim c -r --hints:off --passC:-w --mm:orc --threads:on --pat
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T11     237.0s  an application still answering reported as not progressing: the settle fails at the timeout
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
            | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
-           | error: Recipe `test-adapter` failed on line 45 with exit code 1
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
+KILLED   T12     237.0s  output during the settle not counted as progress
+           |   [OK] an undeclared live clock fails a capture run; declared, two runs are byte-identical
+           | Error: execution of an external program failed: '$BUILD_DIR/test-bin/test_adapter'
+           | error: recipe `test-adapter` failed on line 49 with exit code 1
 
-14/14 killed, 0 survived
+15/15 killed, 0 survived
