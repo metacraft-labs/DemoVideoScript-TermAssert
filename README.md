@@ -16,9 +16,10 @@ What it delivers, and what it refuses:
 - keys, chords and typing as a terminal sends them, modifiers encoded as xterm does;
   a combination no terminal expresses (Ctrl+Enter, Ctrl+Shift+a) and the Meta modifier
   are refused, never sent without the modifier;
-- clicks, the wheel in all four directions (SGR buttons 64 to 67), and — when the application enables motion tracking, which the
-  binding declares — pointer moves, hovers and drags (TermAssert's press, motion and
-  release);
+- clicks, the wheel in all four directions (SGR buttons 64 to 67, with the bits of the
+  modifiers held by `press` / `release`), and — when the application enables motion
+  tracking, which the binding declares — pointer moves, hovers and drags (TermAssert's
+  press, motion and release);
 - the terminal window gaining or losing the focus, as the extension step
   `ext: termassert.window-focus` with `{ focused: true | false }` (the scenario declares
   `requires: [termassert]`): the FocusIn / FocusOut report, to an application that asked

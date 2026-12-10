@@ -99,6 +99,18 @@ suite "the TermAssert adapter":
     checkpoint $r["steps"]
     check r["outcome"].getStr == "passed"
 
+  test "the wheel turned while modifiers are held carries them: Ctrl+wheel up is SGR button 80":
+    # A held modifier is spelled `press: Ctrl` ... `release: Ctrl`, and a wheel
+    # step names no modifiers of its own, so the pair is the only way to write
+    # Ctrl+wheel. Delivered without the modifier it would be a different input
+    # reported as passed; each wait below needs the modifier bits on the wire.
+    let r = runEcho("wheel-under-held-modifiers.yaml")
+    for s in r["steps"]:
+      if s["status"].getStr != "passed":
+        checkpoint "step " & s["path"].getStr & " " & s["status"].getStr & ": " & s{"message"}.getStr
+        break
+    check r["outcome"].getStr == "passed"
+
   test "a triple Escape reaches the application as three Escapes":
     let r = runEcho("triple-escape.yaml")
     checkpoint $r["steps"]
