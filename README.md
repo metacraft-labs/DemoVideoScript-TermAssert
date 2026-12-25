@@ -45,12 +45,12 @@ The siblings named in `.github/sibling-repos` are expected next to this checkout
 `../TermAssertClient`), or at the paths in `DVS_SRC`, `TERM_ASSERT_SRC`, … In the dev
 shell:
 
-| Recipe | Does |
-|---|---|
-| `just build` | the adapter's command line and the conformance application's terminal build |
-| `just test` | the conformance suite (fast and realistic, with every planted defect), and the adapter suite |
-| `just lint` | `nim check`, the neutrality scan, `nixfmt` |
-| `python3 tests/mutation/run-dvs3-mutations.py` | every planted defect in the adapter must turn `just test` red |
+| Recipe                                         | Does                                                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `just build`                                   | the adapter's command line and the conformance application's terminal build                  |
+| `just test`                                    | the conformance suite (fast and realistic, with every planted defect), and the adapter suite |
+| `just lint`                                    | `nim check`, the neutrality scan, `nixfmt`                                                   |
+| `python3 tests/mutation/run-dvs3-mutations.py` | every planted defect in the adapter must turn `just test` red                                |
 
 ## License
 
