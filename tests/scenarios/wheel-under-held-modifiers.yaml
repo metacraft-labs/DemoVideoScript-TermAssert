@@ -1,0 +1,30 @@
+scenario: 1
+name: termassert/wheel-under-held-modifiers
+pack: input-echo
+summary: >
+  The wheel turned while modifiers are held arrives with their bits in the SGR
+  button code (Shift 4, Alt 8, Ctrl 16), and without them once released.
+stage:
+  - use: launch-echo
+steps:
+  - press: Ctrl
+  - wheel: { at: screen, direction: up }
+  - wait: { until: { at: screen, text: { contains: "^[[<80;40;4M" } }, timeout: 5s }
+  - release: Ctrl
+  - press: Shift
+  - wheel: { at: screen, direction: down }
+  - wait: { until: { at: screen, text: { contains: "^[[<69;40;4M" } }, timeout: 5s }
+  - release: Shift
+  - press: Alt
+  - wheel: { at: screen, direction: left }
+  - wait: { until: { at: screen, text: { contains: "^[[<74;40;4M" } }, timeout: 5s }
+  - release: Alt
+  - press: Ctrl
+  - press: Shift
+  - wheel: { at: screen, direction: right }
+  - wait: { until: { at: screen, text: { contains: "^[[<87;40;4M" } }, timeout: 5s }
+  - release: Shift
+  - release: Ctrl
+  # released, the wheel is plain again
+  - wheel: { at: screen, direction: up }
+  - wait: { until: { at: screen, text: { contains: "^[[<64;40;4M" } }, timeout: 5s }
