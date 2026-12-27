@@ -41,8 +41,8 @@ jobs:
         include:
           - os: linux-x64
             runner: [self-hosted, linux, x64, ephemeral]
-          - os: eph-macos-arm64
-            runner: eph-macos-arm64
+          - os: macos-arm64
+            runner: [self-hosted, macos, arm64]
     steps:
       - uses: actions/checkout@v4
       - name: Setup dev env (clones .github/sibling-repos at their pinned commits)
