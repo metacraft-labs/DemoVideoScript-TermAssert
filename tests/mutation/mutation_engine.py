@@ -59,9 +59,14 @@ def kill_session(sid: int):
     `sid` (its process group and any that left the group, as a test that runs a
     tool in a process group of its own does), and every descendant of it that
     left the session too, found through the parent links while its parents are
-    alive. Descendants first, so that none is orphaned before it is found."""
+    alive. Descendants first, so that none is orphaned before it is found.
+
+    Without /proc (macOS) no process can be listed, so the command's process
+    group (`sid`, as `run_limited` starts it in a session of its own) is killed
+    as a whole: whatever stayed in that group goes, but a process that moved to
+    a group or session of its own is not found there."""
     procs = {}
-    for d in os.listdir("/proc"):
+    for d in (os.listdir("/proc") if Path("/proc/self/stat").exists() else []):
         if not d.isdigit():
             continue
         try:
@@ -82,6 +87,11 @@ def kill_session(sid: int):
     for pid in doomed:
         try:
             os.kill(pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    if not procs:
+        try:
+            os.killpg(sid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
             pass
 

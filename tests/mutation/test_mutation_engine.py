@@ -7,6 +7,7 @@ not a stand-in for the engine: the engine is what is under test.
     python3 tests/mutation/test_mutation_engine.py
 """
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -14,6 +15,14 @@ import time
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent / "mutation_engine.py"
+
+# Without /proc (macOS) the engine cannot walk an arm's process tree, so the
+# grandchild that left the process group survives the arm there. The check that
+# it is gone is skipped, and says so, rather than pass without proving anything.
+HAS_PROC = Path("/proc/self/stat").exists()
+if not HAS_PROC:
+    print(f"note: no /proc on {sys.platform}: the engine cannot walk an arm's process tree, "
+          "so the check that the grandchild is gone is skipped", flush=True)
 
 CHECK = r'''
 import os, subprocess, sys, time
@@ -74,6 +83,15 @@ def grade(d: Path, env: dict):
     return r, time.time() - t0
 
 
+def reap(pid: int):
+    """End a grandchild an arm left behind, so no test run leaves a sleeper on
+    the machine whatever the engine did (macOS keeps it, see HAS_PROC)."""
+    try:
+        os.kill(pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+
+
 def alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -97,7 +115,11 @@ check("TIMEOUT  H1" in results, "the hanging arm is TIMEOUT")
 check("counted as killed" in results, "the results say the timeout counts as killed, and why")
 check(dt < 30, f"grading ends near the limit, not when the hang would ({dt:.1f}s)")
 gpid = int((d / "grandchild.pid").read_text())
-check(not alive(gpid), "the grandchild that left the process group is gone too")
+if HAS_PROC:
+    check(not alive(gpid), "the grandchild that left the process group is gone too")
+else:
+    print("skip: the grandchild that left the process group is gone too (no /proc)")
+reap(gpid)
 check((d / "subject.txt").read_text() == "pass\n", "the subject is restored")
 
 # 2. a clean run that takes more than half the limit: a timeout says nothing
@@ -108,6 +130,8 @@ results = (d / "scratch-mutation-results.txt").read_text()
 check(r.returncode == 1, "the gate is not met")
 check("TIMEOUT  H1" in results and "survived (the clean run took more than half the limit)" in results,
       "the timeout counts as survived, and the results say why")
+if (d / "grandchild.pid").exists():
+    reap(int((d / "grandchild.pid").read_text()))
 
 # 3. a red suite on the unmutated tree grades nothing
 d = scratch("fail")
